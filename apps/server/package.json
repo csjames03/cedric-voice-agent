@@ -1,0 +1,36 @@
+{
+  "name": "@cva/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "dev": "tsx watch src/index.ts",
+    "m0": "tsx scripts/m0-create-contact.ts",
+    "p1": "tsx scripts/p1-checks.ts",
+    "mock": "tsx scripts/mock-espo.ts",
+    "harness": "tsx scripts/text-harness.ts",
+    "models": "tsx scripts/list-models.ts",
+    "p2": "tsx scripts/p2-agent-checks.ts",
+    "p3": "tsx scripts/p3-e2e.ts",
+    "p4": "tsx scripts/p4-live-checks.ts",
+    "p4:browser": "tsx scripts/p4-browser.ts",
+    "replay": "tsx scripts/replay-log.ts",
+    "browsers": "playwright install chromium"
+  },
+  "dependencies": {
+    "@cva/shared": "workspace:*",
+    "@google/genai": "^3.6.1",
+    "dotenv": "^16.4.7",
+    "express": "^5.3.0",
+    "playwright": "1.65.1",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.10.2",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.19.2"
+  }
+}
