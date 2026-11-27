@@ -16,10 +16,15 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build
 
+# Hugging Face Spaces runs the container as user ID 1000 (not root): give it a writable log folder and HOME.
+# Harmless on Railway and other hosts, which run it as root.
+RUN mkdir -p /app/logs && chmod 777 /app/logs
+
 ENV NODE_ENV=production \
     PORT=8080 \
     HEADLESS=true \
-    LOG_DIR=/app/logs
+    LOG_DIR=/app/logs \
+    HOME=/tmp
 EXPOSE 8080
 # One process serves the web app, the WebSocket and /health.
 CMD ["node", "apps/server/dist/src/index.js"]

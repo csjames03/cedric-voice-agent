@@ -317,6 +317,27 @@ and its system libraries. The tag must match the exact `playwright` version in `
 "browser not found". It runs one service that serves the web app, the WebSocket and `/health` (which also checks the
 browser is alive).
 
+### Hugging Face Spaces (free)
+
+A free CPU Space (2 vCPU, 16 GB RAM) runs the same Docker image. It sleeps after 48 hours without visitors and wakes
+up on the next visit (about a minute).
+
+1. Create a Space at [huggingface.co/new-space](https://huggingface.co/new-space): **Docker** SDK, **Blank**
+   template, free **CPU Basic** hardware, **Public**.
+2. In the Space's **Settings → Variables and secrets**, add the secret `GEMINI_API_KEY`.
+3. From the repo, run:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File deploy\push-to-huggingface.ps1 -Space <hf-username>/<space-name>
+   ```
+   It pushes `main` to the Space with the Space settings ([`deploy/huggingface/space-header.md`](deploy/huggingface/space-header.md))
+   added to the top of the README. When git asks for a password, paste a Hugging Face token with write access.
+4. Open `https://<hf-username>-<space-name>.hf.space` once the build finishes. Use that direct link rather than the
+   embedded Space page, so the browser asks for the microphone normally.
+
+The Dockerfile already handles Hugging Face's non-root user (ID 1000) with a writable log folder and `HOME`.
+
+### Railway
+
 On [Railway](https://railway.com/):
 
 1. Create a service from this repo; [`railway.json`](railway.json) points it at the Dockerfile and the health check.
@@ -343,6 +364,9 @@ apps/
     public/       mic-worklet.js
 packages/
   shared/         WebSocket protocol types shared by web and server
+deploy/
+  huggingface/    Hugging Face Space settings header
+  push-to-huggingface.ps1  deploys main to a Space
 docs/
   recon.md        verified selectors, API notes and quirks of the live demo
   test-results.md test matrix and failure-tracing examples
