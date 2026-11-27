@@ -317,9 +317,30 @@ and its system libraries. The tag must match the exact `playwright` version in `
 "browser not found". It runs one service that serves the web app, the WebSocket and `/health` (which also checks the
 browser is alive).
 
-### Hugging Face Spaces (free)
+### Oracle Cloud Always Free (free, recommended)
 
-A free CPU Space (2 vCPU, 16 GB RAM) runs the same Docker image. It sleeps after 48 hours without visitors and wakes
+An Always Free Ampere VM (up to 4 CPUs and 24 GB RAM) runs the app plus [Caddy](https://caddyserver.com/) for automatic
+HTTPS, with no domain needed: it serves on `https://<your-ip-with-dashes>.sslip.io`.
+
+1. Create an Oracle Cloud account (Always Free tier) and an **Ampere A1 Flex** VM running **Ubuntu**, with a public IP.
+2. In the VM's subnet **security list**, add ingress rules for TCP **80** and **443** from `0.0.0.0/0`.
+3. SSH in and run:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/csjames03/cedric-voice-agent/main/deploy/oracle/setup.sh | bash
+   ```
+   It installs Docker, opens ports 80/443 in the VM's own firewall, clones the repo, asks for your Gemini key
+   (stored in `.env` on the server only), builds the image, and starts the app behind HTTPS. It prints the URL at the
+   end. Run it again any time to deploy the latest `main`.
+
+Files: [`deploy/oracle/setup.sh`](deploy/oracle/setup.sh), [`docker-compose.yml`](deploy/oracle/docker-compose.yml),
+[`Caddyfile`](deploy/oracle/Caddyfile). To use your own domain, point it at the server and run
+`SITE_ADDRESS=voice.example.com bash setup.sh`.
+
+### Hugging Face Spaces
+
+Docker Spaces now need a paid Hugging Face plan; the setup is kept here in case yours allows it.
+
+A CPU Space (2 vCPU, 16 GB RAM) runs the same Docker image. It sleeps after 48 hours without visitors and wakes
 up on the next visit (about a minute).
 
 1. Create a Space at [huggingface.co/new-space](https://huggingface.co/new-space): **Docker** SDK, **Blank**
@@ -365,6 +386,7 @@ apps/
 packages/
   shared/         WebSocket protocol types shared by web and server
 deploy/
+  oracle/         one-command server setup: setup.sh, docker-compose.yml (app + Caddy HTTPS), Caddyfile
   huggingface/    Hugging Face Space settings header
   push-to-huggingface.ps1  deploys main to a Space
 docs/

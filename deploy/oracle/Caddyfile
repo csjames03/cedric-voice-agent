@@ -1,0 +1,5 @@
+# HTTPS for the app. Caddy gets and renews the certificate on its own; WebSockets pass through unchanged.
+{$SITE_ADDRESS} {
+	encode gzip
+	reverse_proxy app:8080
+}
