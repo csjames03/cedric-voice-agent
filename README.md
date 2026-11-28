@@ -15,7 +15,7 @@ It handles three tasks:
 | **Fix a saved contact** | "Oops, the phone number is wrong, it's 0917 123 4567." |
 | **Move a deal to another stage** | "Move Bulk Order #56 to Negotiation." |
 
-**Live demo:** `<Railway URL>` · **2-minute video:** `<video link>`
+**Live demo:** https://54-79-181-209.sslip.io · **Technical notes (PDF):** [docs/technical-notes.pdf](docs/technical-notes.pdf) · **2-minute video:** `<video link>`
 
 ---
 
