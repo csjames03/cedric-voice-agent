@@ -4,7 +4,8 @@ FROM mcr.microsoft.com/playwright:v1.65.1-noble
 
 WORKDIR /app
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
-RUN corepack enable && corepack prepare pnpm@10.28.0 --activate
+# Newer Node images no longer bundle corepack, so install pnpm with npm directly.
+RUN npm install -g pnpm@10.28.0
 
 # Install deps first (cached unless a manifest changes).
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
